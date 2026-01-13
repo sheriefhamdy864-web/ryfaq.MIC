@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عرض رفاق الرقمي | Medconsult</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #1C6758;
+            --accent-gold: #D4AD66;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--primary-green);
+            color: #f3f4f6;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+        }
+        .logo-glow {
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.3));
+            transition: all 0.4s ease;
+        }
+        .logo-glow:hover {
+            filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.6));
+            transform: scale(1.02);
+        }
+        .watermark {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 100;
+            width: 70px;
+            animation: pulse-glow 2.5s infinite ease-in-out;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2)); opacity: 0.5; }
+            50% { filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.7)); opacity: 1; }
+        }
+        /* Motion Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.17, 0.55, 0.55, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .stat-number {
+            background: linear-gradient(to bottom, #ffffff, #a1a1aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* تحسين شكل العنوان لمنع التداخل */
+        .hero-title {
+            line-height: 1.4;
+            letter-spacing: -0.01em;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .hero-subtitle {
+            letter-spacing: 0.05em;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- العلامة المائية العائمة -->
+    <a href="https://ryfaq.sa/" target="_blank" class="watermark">
+        <img src="https://i.ibb.co/QFqzDwnP/file.jpg" alt="Ryfaq Watermark" class="rounded-xl shadow-2xl">
+    </a>
+
+    <!-- شعار في المنتصف بالأعلى -->
+    <header class="pt-16 pb-12 flex flex-col items-center reveal">
+        <img src="https://i.ibb.co/QFqzDwnP/file.jpg" alt="Ryfaq Logo" class="w-32 h-32 rounded-3xl logo-glow shadow-2xl mb-6">
+        <div class="text-center">
+            <h1 class="text-3xl font-black tracking-widest text-white mb-2 uppercase">Ryfaq Digital Agency</h1>
+            <div class="flex justify-center gap-4 text-sm text-gray-300 font-medium">
+                <span>يناير 2026 م</span>
+                <span class="opacity-30">|</span>
+                <span>رجب 1447 هـ</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم العنوان الرئيسي المعدل -->
+    <section class="max-w-7xl mx-auto px-4 py-12 text-center reveal">
+        <div class="flex flex-col items-center">
+            <h2 class="hero-title text-4xl md:text-6xl lg:text-7xl font-black mb-4 text-white">
+                عرض مالي وفني
+            </h2>
+            <h3 class="hero-subtitle text-2xl md:text-4xl font-light text-white/60 mb-10">
+                لاستراتيجية النمو المتكامل
+            </h3>
+        </div>
+        
+        <div class="w-32 h-1.5 bg-white/20 mx-auto mb-10 rounded-full overflow-hidden">
+            <div class="w-1/2 h-full bg-white"></div>
+        </div>
+        
+        <p class="text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed font-light">
+            تم تصميم هذا العرض خصيصاً لمنصة <span class="text-white font-bold border-b border-white/30">Medconsult International Platform</span> كخارطة طريق رقمية للريادة والانتشار.
+        </p>
+    </section>
+
+    <!-- بيانات الهوية -->
+    <section class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-8 mb-24 reveal">
+        <div class="glass-card p-10 relative overflow-hidden group">
+            <div class="absolute top-0 right-0 p-4 opacity-5 text-8xl">🏢</div>
+            <h3 class="text-2xl font-bold mb-8 text-white flex items-center gap-3 border-r-4 border-white pr-3">بيانات العميل</h3>
+            <div class="space-y-4 text-lg">
+                <p><span class="text-white/40 block text-sm mb-1">المنصة:</span> Medconsult International Platform</p>
+                <p><span class="text-white/40 block text-sm mb-1">الموقع:</span> الرياض</p>
+                <p><span class="text-white/40 block text-sm mb-1">البريد الإلكتروني:</span> Reham@mci.med.sa</p>
+                <p><span class="text-white/40 block text-sm mb-1">الهاتف:</span> +966506449349</p>
+            </div>
+        </div>
+        <div class="glass-card p-10 relative overflow-hidden group">
+            <div class="absolute top-0 right-0 p-4 opacity-5 text-8xl">🚀</div>
+            <h3 class="text-2xl font-bold mb-8 text-white flex items-center gap-3 border-r-4 border-white pr-3">بيانات الشركة</h3>
+            <div class="space-y-4 text-lg">
+                <p><span class="text-white/40 block text-sm mb-1">اسم الوكالة:</span> رفاق – Ryfaq Digital Marketing</p>
+                <p><span class="text-white/40 block text-sm mb-1">السجل التجاري:</span> 7050171425</p>
+                <p><span class="text-white/40 block text-sm mb-1">المقر:</span> الدمام – حي طيبة</p>
+                <p><span class="text-white/40 block text-sm mb-1">الموقع الإلكتروني:</span> ryfaq.sa</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- خدمات SEO -->
+    <section class="max-w-7xl mx-auto px-4 py-20 mb-20 reveal">
+        <div class="flex flex-col lg:flex-row gap-16">
+            <div class="lg:w-2/3">
+                <h2 class="text-4xl font-black mb-10 flex items-center gap-4">
+                    <span class="bg-white text-black w-12 h-12 flex items-center justify-center rounded-xl text-2xl font-black">01</span>
+                    تحسين محركات البحث (SEO)
+                </h2>
+                <div class="space-y-8">
+                    <p class="text-xl text-gray-300 leading-relaxed">باقة متكاملة من الأعمال التقنية والتحليلية لضمان تصدر النتائج وزيادة الزيارات المستهدفة:</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+                            <h4 class="font-bold text-white mb-3">التحليل والتهيئة التقنية</h4>
+                            <ul class="text-sm text-gray-400 space-y-2">
+                                <li>• إعداد تحليل شامل للهيكلة والأداء.</li>
+                                <li>• تهيئة الموقع تقنياً وفنياً بشكل كامل.</li>
+                                <li>• دراسة سلوك الزوار ونقاط التحسين.</li>
+                            </ul>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+                            <h4 class="font-bold text-white mb-3">الاستراتيجية والظهور</h4>
+                            <ul class="text-sm text-gray-400 space-y-2">
+                                <li>• تجهيز خطة كلمات مفتاحية (Keyword Plan).</li>
+                                <li>• تهيئة On-Page SEO لجميع العناصر.</li>
+                                <li>• تحسين Google Merchant Center للتسوق.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 p-6 rounded-2xl border border-white/5">
+                         <h4 class="font-bold text-white mb-4">إنتاج المحتوى والسلطة الرقمية:</h4>
+                         <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 bg-white rounded-full"></span>
+                                كتابة 4 مقالات شهرياً مبنية على خطة الكلمات المفتاحية.
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 bg-white rounded-full"></span>
+                                تنفيذ حملات بناء روابط خلفية بعدد 100 باك لينك شهرياً.
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 bg-white rounded-full"></span>
+                                رفع المحتوى وتهيئة عناصر الـ On-Page SEO بالكامل.
+                            </li>
+                         </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:w-1/3 flex flex-col gap-6 justify-center">
+                <div class="glass-card p-8 text-center border-b-4 border-white/20">
+                    <span class="stat-number text-6xl font-black">100</span>
+                    <p class="text-gray-300 font-bold mt-2">باك لينك شهرياً</p>
+                </div>
+                <div class="glass-card p-8 text-center border-b-4 border-white/20">
+                    <span class="stat-number text-6xl font-black">04</span>
+                    <p class="text-gray-300 font-bold mt-2">مقالات متخصصة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المحتوى والتصاميم -->
+    <section class="max-w-7xl mx-auto px-4 py-20 mb-20 bg-white/5 rounded-[3rem] reveal">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-black mb-4">ثالثاً: المحتوى الرقمي والتصاميم</h2>
+            <p class="text-gray-400">نحول الرؤية إلى واقع بصري ملموس</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 p-4">
+            <div class="glass-card p-10">
+                <h3 class="text-2xl font-bold mb-6 text-white border-r-4 border-white pr-4">التصميم الجرافيكي</h3>
+                <div class="flex items-end gap-2 mb-8">
+                    <span class="text-7xl font-black">24</span>
+                    <span class="text-xl mb-2 opacity-50">تصميم / شهر</span>
+                </div>
+                <ul class="space-y-4 text-gray-300">
+                    <li class="flex items-center gap-3">
+                        <span class="w-2 h-2 bg-white rounded-full"></span>
+                        12 تصميم منصات السوشيال ميديا.
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="w-2 h-2 bg-white rounded-full"></span>
+                        12 تصميم إعلاني للمنتجات.
+                    </li>
+                </ul>
+                <p class="mt-8 text-sm text-gray-500 italic">يتم التنفيذ على 3 مراحل لضمان الاتساق البصري وتحسين الأداء.</p>
+            </div>
+
+            <div class="glass-card p-10">
+                <h3 class="text-2xl font-bold mb-6 text-white border-r-4 border-white pr-4">الإنتاج المرئي</h3>
+                <div class="flex items-end gap-2 mb-8">
+                    <span class="text-7xl font-black">09</span>
+                    <span class="text-xl mb-2 opacity-50">فيديو / شهر</span>
+                </div>
+                <div class="grid grid-cols-2 gap-4 text-sm text-gray-300">
+                    <div class="bg-white/5 p-3 rounded-xl">تحرير فيديوهات المتجر</div>
+                    <div class="bg-white/5 p-3 rounded-xl">قص اللقطات باحترافية</div>
+                    <div class="bg-white/5 p-3 rounded-xl">إضافة نصوص تسويقية</div>
+                    <div class="bg-white/5 p-3 rounded-xl">رسائل واضحة وجذابة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- إدارة الحملات الإعلانية -->
+    <section class="max-w-7xl mx-auto px-4 py-20 mb-20 reveal">
+        <h2 class="text-4xl font-black mb-16 flex items-center gap-4">
+            <span class="bg-white text-black w-12 h-12 flex items-center justify-center rounded-xl text-2xl font-black">02</span>
+            إدارة الحملات الإعلانية
+        </h2>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            <div class="p-8 glass-card text-center hover:bg-white/10 transition group">
+                <div class="text-4xl mb-4 group-hover:scale-110 transition">🔗</div>
+                <h4 class="font-bold">LinkedIn</h4>
+            </div>
+            <div class="p-8 glass-card text-center hover:bg-white/10 transition group">
+                <div class="text-4xl mb-4 group-hover:scale-110 transition">📸</div>
+                <h4 class="font-bold">Instagram</h4>
+            </div>
+            <div class="p-8 glass-card text-center hover:bg-white/10 transition group">
+                <div class="text-4xl mb-4 group-hover:scale-110 transition">🎵</div>
+                <h4 class="font-bold">TikTok</h4>
+            </div>
+            <div class="p-8 glass-card text-center hover:bg-white/10 transition group">
+                <div class="text-4xl mb-4 group-hover:scale-110 transition">🔍</div>
+                <h4 class="font-bold">Google Ads</h4>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-6">
+                <div class="glass-card p-8">
+                    <h4 class="text-xl font-bold mb-4">الاستراتيجية والتنفيذ التقني</h4>
+                    <p class="text-gray-400 leading-relaxed mb-6">نتبع منهجية علمية تبدأ بتحليل السوق والمنافسين، وصولاً إلى وضع استراتيجية مميزة لكل قناة تسويقية مع تنفيذ اختبارات A/B Testing لضمان أعلى أداء.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 bg-white/10 rounded-full text-xs">Snap Pixel</span>
+                        <span class="px-4 py-2 bg-white/10 rounded-full text-xs">Facebook Pixel</span>
+                        <span class="px-4 py-2 bg-white/10 rounded-full text-xs">TikTok Pixel</span>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card p-8 flex flex-col justify-center">
+                <h4 class="text-xl font-bold mb-4">التقارير والتحسين</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li>• تحليل الأداء الدوري ROI.</li>
+                    <li>• تقرير شهري شامل ودقيق.</li>
+                    <li>• تحسين الحملات المستمر.</li>
+                    <li>• استهداف دقيق للجمهور.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- الاستثمار المطلوب - تم التعديل -->
+    <section class="max-w-4xl mx-auto px-4 py-24 text-center reveal">
+        <div class="p-16 glass-card border-t-8 border-white relative">
+            <h2 class="text-4xl font-black mb-4">الاستثمار المطلوب</h2>
+            <p class="text-gray-400 mb-12 italic">باقة "رفاق" الشاملة لعام 2026</p>
+            
+            <div class="space-y-4 mb-12">
+                <p class="text-lg opacity-40 line-through">9,000 ريال سعودي</p>
+                <div class="flex flex-col items-center justify-center gap-3">
+                    <div class="flex items-end gap-3">
+                        <span class="text-8xl font-black tracking-tighter">7,500</span>
+                        <span class="text-2xl font-bold mb-3">ر.س</span>
+                    </div>
+                    <span class="text-xl font-bold bg-white/10 px-6 py-2 rounded-xl text-white">لمدة 3 أشهر</span>
+                </div>
+                <div class="bg-white text-black px-6 py-2 rounded-full inline-block font-black text-sm mt-4">توفير 1,500 ريال عن السعر الأساسي</div>
+            </div>
+
+            <div class="max-w-md mx-auto p-4 bg-black/20 rounded-2xl text-xs text-gray-400 leading-relaxed">
+                يتم اختبار المحتويات الإعلانية وتقييمها بشكل مستمر، وبناء محتوى إعلاني جديد اعتماداً على تحليل البيانات ونتائج الأداء.
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر النهائي -->
+    <footer class="pt-24 pb-12 flex flex-col items-center gap-8 reveal">
+        <img src="https://i.ibb.co/QFqzDwnP/file.jpg" alt="Ryfaq Logo Footer" class="w-24 h-24 rounded-2xl logo-glow opacity-50">
+        <div class="text-center">
+            <p class="text-xl font-bold text-white mb-2">نحن رفاق نجاحكم، دائماً وأبداً.</p>
+            <div class="w-16 h-1 bg-white/20 mx-auto rounded-full mb-8"></div>
+            <p class="text-sm font-bold tracking-[0.2em] text-white/50">جميع الحقوق محفوظة لدى Ryfaq agency</p>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
